@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nona's ID Page - If found, please contact Luke Hodde">
+    <meta name="theme-color" content="#d2691e">
+    <title>Nona - If Found, Please Contact</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #d2691e;
+            --bg: #ffffff;
+            --fg: #1a1a1a;
+            --secondary: #666666;
+            --border: #e0e0e0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1a1a1a;
+                --fg: #ffffff;
+                --secondary: #999999;
+                --border: #333333;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            padding: 0.5rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 1.5rem 0 1rem;
+            border-bottom: 3px solid var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            margin: 1.5rem auto;
+            background: linear-gradient(135deg, var(--accent) 0%, rgba(210, 105, 30, 0.3) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1rem;
+            border: 2px dashed var(--accent);
+        }
+
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .card h2 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .info-value a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        .map-container {
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .emergency-banner {
+            background: var(--accent);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .emergency-banner a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            color: var(--secondary);
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            .map-container {
+                display: none;
+            }
+            .photo-placeholder {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .card {
+                padding: 0.75rem;
+            }
+            .map-container iframe {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nona</h1>
+            <p class="subtitle">If found, please contact</p>
+        </header>
+
+        <div class="photo-placeholder">
+            📸 Dog photo goes here
+        </div>
+
+        <div class="emergency-banner">
+            📞 CALL IMMEDIATELY: <a href="tel:315-664-1467">315-664-1467</a>
+        </div>
+
+        <div class="card">
+            <h2>About Nona</h2>
+            <div class="info-row">
+                <span class="info-label">Age</span>
+                <span class="info-value"><span id="age">calculating...</span></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Birthday</span>
+                <span class="info-value">May 7, 2025</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Owner</span>
+                <span class="info-value">Luke & Abigail Hodde</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Contact Owner</h2>
+            <div class="info-row">
+                <span class="info-label">Phone</span>
+                <span class="info-value"><a href="tel:315-664-1467">315-664-1467</a></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Email</span>
+                <span class="info-value"><a href="mailto:lukehodde@pm.me">lukehodde@pm.me</a></span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Address</span>
+                <span class="info-value">4507 King Corners Road<br>Seneca Falls, NY 13148</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Medical Info</h2>
+            <div class="info-row">
+                <span class="info-label">Medication</span>
+                <span class="info-value">NKA<br>Up to date vaccines</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Microchip</span>
+                <span class="info-value">0000</span>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe width="100%" height="300" frameborder="0" src="https://www.openstreetmap.org/export/embed.html?bbox=-76.795030,42.796156,-76.775030,42.816156&layer=mapnik&marker=42.806156,-76.785030"></iframe>
+        </div>
+
+        <footer>
+            <p>© Luke Hodde</p>
+        </footer>
+    </div>
+
+    <script>
+        function calculateAge() {
+            const birthday = new Date(2025, 4, 7); // May 7, 2025
+            const today = new Date();
+            let years = today.getFullYear() - birthday.getFullYear();
+            let months = today.getMonth() - birthday.getMonth();
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const ageElement = document.getElementById('age');
+            if (years === 0) {
+                ageElement.textContent = months + ' month' + (months !== 1 ? 's' : '');
+            } else {
+                ageElement.textContent = years + ' year' + (years !== 1 ? 's' : '') + ' ' + months + ' month' + (months !== 1 ? 's' : '');
+            }
+        }
+
+        // Calculate age on page load
+        document.addEventListener('DOMContentLoaded', calculateAge);
+    </script>
+</body>
+</html>
